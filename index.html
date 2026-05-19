@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="vshumke33 — профессиональная уборка и детейлинг автомобилей в Гусь-Хрустальном">
+    <title>vshumke33 | Автосервис</title>
+    <link rel="stylesheet" href="vshumke33.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
+</head>
+<body>
+
+<!-- Шапка сайта с навигацией -->
+<header class="site-header">
+    <div class="logo">vshumke33</div>
+    <nav>
+        <ul>
+            <li><a href="#cleaning">Уборка</a></li>
+            <li><a href="#works">Работы</a></li>
+            <li><a href="#goods">Товары</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+    <!-- Кнопка авторизации -->
+    <button id="auth-btn" class="auth-header-btn" onclick="openAuthModal()">🔐 Войти</button>
+</header>
+
+<!-- === МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ === -->
+<div id="auth-modal" class="auth-modal">
+    <div class="auth-content">
+        <span class="auth-close" onclick="closeAuthModal()">&times;</span>
+
+        <!-- Форма входа -->
+        <div id="login-form">
+            <h2 class="auth-title">🔐 Вход</h2>
+            <div class="form-group">
+                <label for="auth-login">Логин</label>
+                <input type="text" id="auth-login" placeholder="admin" required>
+            </div>
+            <div class="form-group">
+                <label for="auth-password">Пароль</label>
+                <input type="password" id="auth-password" placeholder="••••••" required>
+            </div>
+            <button type="button" class="btn-auth" onclick="login()">Войти</button>
+            <p class="auth-note">Тест: admin / admin123</p>
+        </div>
+
+        <!-- Панель администратора -->
+        <div id="admin-panel" style="display: none;">
+            <h2 class="auth-title">👋 Привет, <span id="admin-name">Admin</span>!</h2>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Заявок сегодня</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Всего заявок</div>
+                </div>
+            </div>
+            <button class="btn-auth btn-logout" onclick="logout()">Выйти</button>
+        </div>
+    </div>
+</div>
+
+<!-- Основной контент -->
+<main class="container">
+    <h1 class="main-title">Наши услуги</h1>
+
+    <!-- Сетка карточек услуг -->
+    <div class="services-grid">
+        <!-- Карточка 1: Генеральная уборка -->
+        <article class="service-card" id="cleaning">
+            <a href="https://vk.com/album-95047339_272076882" target="_blank" class="btn-primary">Генеральная уборка</a>
+            <div class="image-wrapper">
+                <img src="https://sun9-66.userapi.com/s/v1/ig2/08hcPSHY_4xBeQJC5DC_JjtgH3BULQIP-biTluVodxGKHdZZruEBheRpvmt8rMR4PMKJbq90OjVZ1GTge0NtqlME.jpg?quality=96&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&cs=1280x0"
+                     alt="Пример химчистки салона автомобиля после генеральной уборки" loading="lazy">
+            </div>
+        </article>
+
+        <!-- Карточка 2: Наши работы -->
+        <article class="service-card" id="works">
+            <a href="https://vk.com/album-95047339_219787575" target="_blank" class="btn-primary">Наши работы</a>
+            <div class="image-wrapper">
+                <img src="https://sun9-15.userapi.com/s/v1/ig2/5fPU7eINlyT5qgJh0YR-aR1dYySlF_EWgIHkpRUkw2cU2BqACG62Nh-coTm0ZkQ8M4XGK_aAL7ccBLFZvKEKOY-4.jpg?quality=96&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x359,540x404,640x479,720x539,960x719&from=bu&cs=960x0"
+                     alt="Галерея выполненных работ по детейлингу автомобилей" loading="lazy">
+            </div>
+        </article>
+
+        <!-- Карточка 3: Товары в наличии -->
+        <article class="service-card" id="goods">
+            <a href="https://vk.com/album-95047339_248525300" target="_blank" class="btn-primary">Товары в наличии</a>
+            <div class="image-wrapper">
+                <img src="https://sun9-46.userapi.com/s/v1/ig1/wssJGKg2LElzvndwt_2L2PpymLXkfhzzmAc0PWXBQhEruSr67G5RNllcl76yHHGZufyNd7Jg.jpg?quality=96&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707&from=bu&cs=2560x0"
+                     alt="Автохимия и аксессуары для ухода за автомобилем в наличии" loading="lazy">
+            </div>
+        </article>
+
+        <!-- Карточка 4: Контакты -->
+        <section class="service-card" id="contact">
+            <a href="#contact-form" class="btn-primary">Консультация</a>
+            <div class="image-wrapper">
+                <img src="https://avatars.mds.yandex.net/i?id=c3e85e2700a0adb20a1c5d7af7de8f3c_l-8000127-images-thumbs&n=13"
+                     alt="Связаться с мастером для консультации по услугам" loading="lazy">
+            </div>
+        </section>
+    </div>
+
+    <!-- Форма заказа -->
+    <section id="contact-form" class="order-section">
+        <h2 class="section-title">📝 Оформить заявку</h2>
+        <form class="order-form" action="#" method="POST">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Ваше имя *</label>
+                    <input type="text" id="name" name="name" placeholder="Иван"
+                           pattern="^[А-Яа-яЁё\-]{2,30}$"
+                           title="Только русские буквы, 2-30 символов" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67"
+                           pattern="^\+7\s?\(?\d{3}\)?\s?\d{3}-?\d{2}-?\d{2}$"
+                           title="Введите номер в формате: +7 (999) 123-45-67" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="service">Выберите услугу *</label>
+                <select id="service" name="service" required>
+                    <option value="" disabled selected>— Выберите из списка —</option>
+                    <option value="cleaning">Генеральная уборка</option>
+                    <option value="detailing">Дейлинг-комплекс</option>
+                    <option value="consultation">Консультация</option>
+                    <option value="goods">Покупка товаров</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Удобная дата</label>
+                <input type="date" id="date" name="date">
+            </div>
+
+            <div class="form-group">
+                <label>Дополнительно</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label"><input type="checkbox" name="extra" value="wash"><span>Мойка двигателя</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="extra" value="polish"><span>Полировка фар</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="extra" value="odor"><span>Устранение запахов</span></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="comment">Комментарий</label>
+                <textarea id="comment" name="comment" rows="3" placeholder="Марка авто, особые пожелания..."></textarea>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="btn-submit">Отправить заявку</button>
+                <button type="reset" class="btn-reset">Очистить</button>
+            </div>
+            <p class="form-note">* — поля, обязательные для заполнения</p>
+        </form>
+    </section>
+
+    <!-- Карта -->
+    <section class="map-section">
+        <h2 class="section-title">📍 Мы на карте</h2>
+        <p class="map-address">г. Гусь-Хрустальный, Владимирская область</p>
+        <div class="map-wrapper">
+            <iframe src="https://yandex.ru/map-widget/v1/?ll=40.671045%2C55.614556&z=13&mode=search&text=Гусь-Хрустальный"
+                    width="100%" height="400" frameborder="0" allowfullscreen="true" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Карта расположения автосервиса в Гусь-Хрустальном"></iframe>
+        </div>
+        <p class="map-note">🚗 Работаем по всему городу и району</p>
+    </section>
+</main>
+
+<!-- Подвал -->
+<footer class="site-footer">
+    <p>&copy; 2026 vshumke33. Все права защищены.</p>
+    <p class="footer-note">Сайт создан в рамках обучения веб-разработке</p>
+</footer>
+
+<!-- === СКРИПТЫ === -->
+<!-- Плавная прокрутка -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+
+<!-- Валидация формы заказа -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const orderForm = document.querySelector('.order-form');
+        if (orderForm) {
+            orderForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const formData = {};
+                for (let elem of orderForm.elements) {
+                    if (elem.name && elem.type !== 'submit' && elem.type !== 'reset' && elem.tagName !== 'FIELDSET') {
+                        if (elem.type === 'checkbox') {
+                            if (elem.checked) {
+                                if (!formData[elem.name]) formData[elem.name] = [];
+                                formData[elem.name].push(elem.value);
+                            }
+                        } else {
+                            formData[elem.name] = elem.value;
+                        }
+                    }
+                }
+                const phonePattern = /^\+7\s?\(?\d{3}\)?\s?\d{3}-?\d{2}-?\d{2}$/;
+                if (formData.phone && !phonePattern.test(formData.phone)) {
+                    alert('⚠️ Пожалуйста, введите телефон в формате: +7 (999) 123-45-67');
+                    document.getElementById('phone').focus();
+                    return;
+                }
+                const namePattern = /^[А-Яа-яЁё\-]{2,30}$/;
+                if (formData.name && !namePattern.test(formData.name)) {
+                    alert('⚠️ Имя должно содержать только русские буквы (2-30 символов)');
+                    document.getElementById('name').focus();
+                    return;
+                }
+                showSuccessMessage(formData);
+                orderForm.reset();
+            });
+        }
+        function showSuccessMessage(data) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;justify-content:center;align-items:center;z-index:10000;animation:fadeIn 0.3s ease;`;
+            modal.innerHTML = `<div style="background:linear-gradient(145deg,#1e1e1e,#2a2a2a);padding:30px 40px;border-radius:16px;text-align:center;border:2px solid #ff9800;box-shadow:0 10px 40px rgba(255,152,0,0.3);max-width:400px;animation:slideUp 0.4s ease;"><div style="font-size:48px;margin-bottom:15px;">✅</div><h3 style="color:#ff9800;margin-bottom:10px;">Заявка отправлена!</h3><p style="color:#ccc;margin-bottom:20px;">Спасибо, ${data.name}!<br>Мы свяжемся с вами по номеру ${data.phone}</p><button onclick="this.closest('div[style*='position: fixed]').remove()" style="background:linear-gradient(135deg,#ff9800,#f57c00);color:white;border:none;padding:12px 30px;border-radius:8px;font-weight:bold;cursor:pointer;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Закрыть</button></div>`;
+            document.body.appendChild(modal);
+            setTimeout(() => { if (modal.parentNode) modal.remove(); }, 5000);
+        }
+    });
+</script>
+
+<!-- Авторизация -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => { checkAuth(); });
+    function openAuthModal() { document.getElementById('auth-modal').classList.add('active'); }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.remove('active'); }
+    document.getElementById('auth-modal')?.addEventListener('click', (e) => { if (e.target.id === 'auth-modal') closeAuthModal(); });
+
+    function login() {
+        const loginInput = document.getElementById('auth-login').value;
+        const passwordInput = document.getElementById('auth-password').value;
+        if (loginInput === 'admin' && passwordInput === 'admin123') {
+            localStorage.setItem('vshumke33_auth', 'true');
+            localStorage.setItem('vshumke33_user', loginInput);
+            alert('✅ Успешный вход!');
+            closeAuthModal();
+            checkAuth();
+        } else {
+            alert('❌ Неверный логин или пароль!\nПопробуйте: admin / admin123');
+        }
+    }
+    function logout() {
+        localStorage.removeItem('vshumke33_auth');
+        localStorage.removeItem('vshumke33_user');
+        alert('👋 Вы вышли из системы');
+        checkAuth();
+    }
+    function checkAuth() {
+        const isAuth = localStorage.getItem('vshumke33_auth');
+        const authBtn = document.getElementById('auth-btn');
+        const loginForm = document.getElementById('login-form');
+        const adminPanel = document.getElementById('admin-panel');
+        const adminName = document.getElementById('admin-name');
+        if (isAuth === 'true') {
+            authBtn?.classList.add('hidden');
+            if (loginForm) loginForm.style.display = 'none';
+            if (adminPanel) adminPanel.style.display = 'block';
+            if (adminName) adminName.textContent = localStorage.getItem('vshumke33_user') || 'Admin';
+        } else {
+            authBtn?.classList.remove('hidden');
+            if (loginForm) loginForm.style.display = 'block';
+            if (adminPanel) adminPanel.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
